@@ -48,13 +48,16 @@ type HeroProps = {
 
 /**
  * The first screen, full-bleed: availability, what I do, the resume and my
- * main expertise on the left; my name bottom-left and the certifications
+ * main expertise on the left; my name bottom-left and the AWS badges
  * bottom-right, so all of it reads at a glance.
  */
 export default function Hero({ profile, expertise, certifications }: HeroProps) {
   // "AWS certified." → "AWS" (orange) + "certified."
   const [highlightBrand, ...rest] = profile.headlineHighlight.split(' ')
   const highlightRest = rest.join(' ')
+  // Only the AWS certifications (primary) show here; the rest are in the
+  // Certifications section.
+  const awsCerts = certifications.filter((cert) => cert.emphasis !== 'secondary')
 
   return (
     <section
@@ -258,30 +261,22 @@ export default function Hero({ profile, expertise, certifications }: HeroProps) 
           // they stay clear of the face in the photo (it sits on the right).
           className="flex items-end gap-5 max-sm:gap-3 max-sm:self-start sm:max-lg:self-end lg:-mb-10 lg:gap-6"
         >
-          {certifications.map((cert, index) => (
+          {awsCerts.map((cert, index) => (
             <li key={cert.name} className="group relative">
               <a
                 href={cert.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  'relative flex flex-col items-center gap-2 rounded-md outline-offset-4',
-                  cert.emphasis === 'primary'
-                    ? 'w-22 sm:w-28 lg:w-48 2xl:w-52'
-                    : 'w-20 sm:w-26 lg:w-44 2xl:w-48',
-                )}
+                className="relative flex w-22 flex-col items-center gap-2 rounded-md outline-offset-4 sm:w-28 lg:w-44 2xl:w-48"
               >
                 <Image
                   src={cert.image}
                   alt={`${cert.name}, ${cert.provider}. Verify (opens in a new tab)`}
-                  width={208}
-                  height={208}
+                  width={256}
+                  height={256}
                   className={cn(
                     'object-contain drop-shadow-[0_8px_20px_rgb(0_0_0/0.45)] transition-transform duration-500 ease-out-expo group-focus-within:-translate-y-1 group-focus-within:scale-105 group-hover:-translate-y-1 group-hover:scale-105',
-                    // The primary badge leads; secondary ones sit smaller beside it.
-                    cert.emphasis === 'primary'
-                      ? 'size-22 sm:size-28 lg:size-48 2xl:size-52'
-                      : 'size-20 sm:size-26 lg:size-44 2xl:size-48',
+                    'size-22 sm:size-28 lg:size-44 2xl:size-48',
                   )}
                 />
                 {/* Touch screens only (no hover there): a shine sweeps across

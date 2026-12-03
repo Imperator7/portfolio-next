@@ -13,6 +13,16 @@ export const certifications = z.array(CertificationSchema).parse([
       'https://www.credly.com/badges/97d33890-d257-4e96-8ad2-8fe6bfccc477/public_url',
   },
   {
+    name: 'AWS Certified CloudOps Engineer – Associate',
+    provider: 'Amazon Web Services',
+    shortName: 'AWS SOA',
+    label: 'CloudOps Engineer – Associate',
+    issued: 'Dec 2026',
+    image: '/picture/aws-certified-cloudops-engineer-associate.png',
+    verifyUrl:
+      'https://www.credly.com/badges/5ff4554a-d0c9-4578-b58b-05ae9f68ffc3/public_url',
+  },
+  {
     name: 'Certified Professional Data Analyst',
     provider: 'DataRockie School',
     shortName: 'Data Analyst',
