@@ -189,17 +189,21 @@ export default function About({ profile, certifications }: AboutProps) {
 
   return (
     <Section id="about" title="Background and credentials" intro={profile.about}>
+      {/* Two columns from lg, Education first (left), Certifications
+          second (right); each a vertical list. Stacked below lg in the
+          same order (owner, 2026-12-03). */}
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-x-16">
-        <Group title="Certifications">
+        <Group title="Education">
           <dl className="flex flex-col divide-y divide-hairline">
-            {certs.map((fact) => (
+            {education.map((fact) => (
               <FactRow key={fact.value} fact={fact} />
             ))}
           </dl>
         </Group>
-        <Group title="Education">
+        <Group title="Certifications">
+          {/* Priority order (data order): SAA, SOA, then Data Analyst. */}
           <dl className="flex flex-col divide-y divide-hairline">
-            {education.map((fact) => (
+            {certs.map((fact) => (
               <FactRow key={fact.value} fact={fact} />
             ))}
           </dl>
